@@ -1,0 +1,233 @@
+{
+  "corpus": {
+    "docs": 56393,
+    "datasets": {
+      "SomaliWeb-v1": 55888,
+      "XL-Sum": 492,
+      "VOA": 13
+    },
+    "sources": {
+      "hplt2-so": 44656,
+      "cc100-so": 11179,
+      "BBC Somali": 492,
+      "wikipedia-so": 53,
+      "VOA Somali": 13
+    },
+    "labeled": 505,
+    "topics": 15
+  },
+  "title_self_retrieval": {
+    "lexical": {
+      "n": 505,
+      "recall@1": 0.9248,
+      "recall@10": 0.996,
+      "mrr": 0.9532
+    },
+    "semantic": {
+      "n": 505,
+      "recall@1": 0.3406,
+      "recall@10": 0.7485,
+      "mrr": 0.4649
+    },
+    "hybrid": {
+      "n": 505,
+      "recall@1": 0.6554,
+      "recall@10": 0.9485,
+      "mrr": 0.753
+    }
+  },
+  "category_query_precision": {
+    "Politics": {
+      "query": "siyaasadda doorashada dowladda baarlamaanka madaxweynaha",
+      "precision@10": 1.0,
+      "n_returned": 10,
+      "categories_returned": [
+        "Politics",
+        "Politics",
+        "Politics",
+        "Politics",
+        "Politics",
+        "Politics",
+        "Politics",
+        "Politics",
+        "Politics",
+        "Politics"
+      ]
+    },
+    "Business": {
+      "query": "ganacsiga dhaqaalaha suuqa shirkadaha bangiyada",
+      "precision@10": 0.7,
+      "n_returned": 10,
+      "categories_returned": [
+        "Business",
+        "Business",
+        "Technology",
+        "Business",
+        "Technology",
+        "Business",
+        "Business",
+        "Business",
+        "Business",
+        "Technology"
+      ]
+    },
+    "Sports": {
+      "query": "ciyaaraha kubadda cagta kooxda ciyaartoyda horyaalada",
+      "precision@10": 1.0,
+      "n_returned": 10,
+      "categories_returned": [
+        "Sports",
+        "Sports",
+        "Sports",
+        "Sports",
+        "Sports",
+        "Sports",
+        "Sports",
+        "Sports",
+        "Sports",
+        "Sports"
+      ]
+    },
+    "Technology": {
+      "query": "tignoolajiyada internet isgaarsiinta shabakadaha",
+      "precision@10": 1.0,
+      "n_returned": 10,
+      "categories_returned": [
+        "Technology",
+        "Technology",
+        "Technology",
+        "Technology",
+        "Technology",
+        "Technology",
+        "Technology",
+        "Technology",
+        "Technology",
+        "Technology"
+      ]
+    },
+    "Education": {
+      "query": "waxbarashada jaamacadaha ardayda dugsiyada imtixaanka",
+      "precision@10": 1.0,
+      "n_returned": 10,
+      "categories_returned": [
+        "Education",
+        "Education",
+        "Education",
+        "Education",
+        "Education",
+        "Education",
+        "Education",
+        "Education",
+        "Education",
+        "Education"
+      ]
+    },
+    "macro_precision@10": 0.94
+  },
+  "topic_alignment": {
+    "n": 505,
+    "nmi": 0.4154,
+    "ari": 0.2438,
+    "topic_to_category_purity": 0.796,
+    "cross_tab_categories_rows_topics_cols": {
+      "0": {
+        "Business": 4,
+        "Education": 12,
+        "Politics": 6,
+        "Sports": 0,
+        "Technology": 2
+      },
+      "1": {
+        "Business": 1,
+        "Education": 3,
+        "Politics": 0,
+        "Sports": 0,
+        "Technology": 0
+      },
+      "2": {
+        "Business": 0,
+        "Education": 2,
+        "Politics": 4,
+        "Sports": 1,
+        "Technology": 1
+      },
+      "4": {
+        "Business": 92,
+        "Education": 58,
+        "Politics": 55,
+        "Sports": 2,
+        "Technology": 98
+      },
+      "5": {
+        "Business": 0,
+        "Education": 1,
+        "Politics": 11,
+        "Sports": 0,
+        "Technology": 0
+      },
+      "6": {
+        "Business": 1,
+        "Education": 0,
+        "Politics": 0,
+        "Sports": 0,
+        "Technology": 0
+      },
+      "7": {
+        "Business": 3,
+        "Education": 0,
+        "Politics": 1,
+        "Sports": 99,
+        "Technology": 0
+      },
+      "8": {
+        "Business": 0,
+        "Education": 0,
+        "Politics": 1,
+        "Sports": 0,
+        "Technology": 0
+      },
+      "9": {
+        "Business": 1,
+        "Education": 17,
+        "Politics": 1,
+        "Sports": 0,
+        "Technology": 1
+      },
+      "10": {
+        "Business": 0,
+        "Education": 0,
+        "Politics": 1,
+        "Sports": 0,
+        "Technology": 0
+      },
+      "11": {
+        "Business": 0,
+        "Education": 0,
+        "Politics": 12,
+        "Sports": 0,
+        "Technology": 0
+      },
+      "12": {
+        "Business": 0,
+        "Education": 0,
+        "Politics": 3,
+        "Sports": 0,
+        "Technology": 1
+      },
+      "13": {
+        "Business": 0,
+        "Education": 0,
+        "Politics": 3,
+        "Sports": 0,
+        "Technology": 0
+      },
+      "14": {
+        "Business": 0,
+        "Education": 1,
+        "Politics": 6,
+        "Sports": 0,
+        "Technology": 0
+      }
+    }
+  }
+}
