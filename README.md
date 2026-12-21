@@ -18,8 +18,11 @@ and exploring its topics. It combines lexical search, latent semantic analysis
 - Run locally with Python; no hosted model API or GPU is required.
 
 The app is intended for local research and demonstration. Search results may
-show article snippets. **Do not deploy the app publicly or redistribute the
-corpus, index, article text, or snippets.**
+show article snippets. The full corpus is published separately on
+[**Hugging Face**](https://huggingface.co/datasets/abdrihman/somali-news-explorer)
+under mixed source licences (treat it as non-commercial research data; see its
+dataset card). The generated index files remain local-only and must not be
+redistributed.
 
 ## Project status and scope
 
@@ -37,16 +40,25 @@ excluded. They have no written publisher permission. Corpus creation also keeps
 only `XL-Sum` and `VOA` rows from the labelled input file, so other publisher
 rows are ignored.
 
+**Published dataset:** the same 56,393 records are published as two Parquet
+shards on
+[**Hugging Face**](https://huggingface.co/datasets/abdrihman/somali-news-explorer),
+with `corpus_stats.json` and a licence/attribution dataset card. The GitHub
+repository does not store the corpus or generated index files.
+
 SomaliWeb's `source` field describes upstream crawl sources, not publishers.
 The SomaliWeb subset has no publication dates or publisher names. XL-Sum/BBC
 does not provide dates in this prepared set.
 
 ### Research and privacy boundary
 
-- Article text and generated index files stay on the local machine and are
-  excluded from Git by `.gitignore`.
-- The corpus and model index are **not included in this repository**. You must
-  obtain and prepare the source data under the applicable terms.
+- Generated index files stay on the local machine and are excluded from Git by
+  `.gitignore`. The corpus is not committed to this GitHub repository; it is
+  published separately on
+  [Hugging Face](https://huggingface.co/datasets/abdrihman/somali-news-explorer).
+- The Hugging Face dataset is a mixed-licence collection. Treat the full corpus
+  as non-commercial research data because XL-Sum/BBC is CC BY-NC-SA 4.0; see the
+  dataset card for attribution, share-alike, and VOA terms before reuse.
 - The 505 category labels are agent-assisted draft/silver labels, not verified
   gold labels. A separate 25-row audit of the excluded publisher extension
   found 72.0% agreement and Cohen's κ = 0.650; that audit does not validate the
@@ -140,7 +152,9 @@ See [`reports/evaluation.md`](reports/evaluation.md) and
   environment; other Python/package combinations have not been tested).
 - About 2 GB of free disk space for the prepared corpus and generated indexes.
 - A CPU is sufficient; index construction can take several minutes.
-- The source CSVs described below. They are intentionally not distributed here.
+- Either the published Parquet shards from
+  [Hugging Face](https://huggingface.co/datasets/abdrihman/somali-news-explorer),
+  or the source CSVs described below.
 
 ### Install dependencies
 
@@ -154,10 +168,36 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-### Prepare local input data
+### Use the published corpus (optional)
 
-Place the authorized source CSVs anywhere on your machine. The corpus-preparation
-script expects:
+The corpus is published as two Parquet shards on
+[**Hugging Face**](https://huggingface.co/datasets/abdrihman/somali-news-explorer).
+To recreate `data/corpus.parquet` without building from source CSVs:
+
+```bash
+mkdir -p data
+curl -L -o /tmp/somali-news-corpus-00000-of-00002.parquet \
+  https://huggingface.co/datasets/abdrihman/somali-news-explorer/resolve/main/somali-news-corpus-00000-of-00002.parquet
+curl -L -o /tmp/somali-news-corpus-00001-of-00002.parquet \
+  https://huggingface.co/datasets/abdrihman/somali-news-explorer/resolve/main/somali-news-corpus-00001-of-00002.parquet
+python - <<'PY'
+import pandas as pd
+
+parts = [
+    pd.read_parquet("/tmp/somali-news-corpus-00000-of-00002.parquet"),
+    pd.read_parquet("/tmp/somali-news-corpus-00001-of-00002.parquet"),
+]
+pd.concat(parts, ignore_index=True).to_parquet("data/corpus.parquet", index=False)
+PY
+```
+
+Then skip to **Build the search and topic indexes**. The generated index is not
+included in the GitHub repository or the Hugging Face dataset.
+
+### Build from source CSVs (alternative)
+
+To build the corpus from authorized source CSVs instead, place them anywhere on
+your machine. The corpus-preparation script expects:
 
 - **SomaliWeb news CSV**, with columns `doc_id`, `text`, `source`, `n_words`,
   `quality_score`, `lang_conf`, and `dataset`.
@@ -246,11 +286,16 @@ Stop the server with **Ctrl+C** in the terminal.
 - Topic count (15) is a design choice; no human topic-coherence study was run.
 - No dates or publisher names are available for the SomaliWeb portion, so it
   cannot support publisher comparisons or temporal trend claims.
-- Full text must remain local. Verify current dataset terms and attribution
+- The generated index files remain local-only. The corpus itself is published
+  on [Hugging Face](https://huggingface.co/datasets/abdrihman/somali-news-explorer)
+  under mixed source licences; verify current dataset terms and attribution
   requirements before reuse or publication.
 
 ## Data sources and attribution
 
+- **Published corpus (Hugging Face):**
+  [abdrihman/somali-news-explorer](https://huggingface.co/datasets/abdrihman/somali-news-explorer)
+  (two Parquet shards; mixed licences described in its dataset card).
 - **SomaliWeb v1:** dataset
   [repository](https://huggingface.co/datasets/khaledyusuf44/somaliweb-v1);
   paper [arXiv:2605.18232](https://arxiv.org/abs/2605.18232);
@@ -267,3 +312,4 @@ separate software licence has been selected for this repository.
 
 - [Project proposal](docs/proposal.md)
 - [Evaluation report](reports/evaluation.md)
+- [Published dataset on Hugging Face](https://huggingface.co/datasets/abdrihman/somali-news-explorer)

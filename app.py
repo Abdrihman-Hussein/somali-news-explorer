@@ -51,10 +51,12 @@ st.caption(
     "(SomaliWeb v1 + XL-Sum/BBC + VOA)."
 )
 st.warning(
-    "**Local research demo.** Do not deploy publicly or redistribute article "
-    "text. SomaliWeb v1 is CC BY-SA 4.0; XL-Sum/BBC is CC BY-NC-SA 4.0; VOA "
-    "text is public domain. The 250 restricted local-publisher rows are "
-    "excluded. Search snippets and full text are for local research viewing only."
+    "**Local research demo.** The corpus is published separately on Hugging Face "
+    "([abdrihman/somali-news-explorer](https://huggingface.co/datasets/abdrihman/somali-news-explorer)) "
+    "under mixed source licences; treat it as non-commercial research data. "
+    "SomaliWeb v1 is CC BY-SA 4.0; XL-Sum/BBC is CC BY-NC-SA 4.0; VOA-produced "
+    "text is public domain. The 250 restricted local-publisher rows are excluded. "
+    "Generated index files remain local-only; see the dataset card before reuse."
 )
 
 try:
@@ -185,6 +187,8 @@ with about_tab:
 
 The 250 local-publisher rows from the classification project are excluded because they are under verbal fair-use only, with no written permission.
 
+The corpus is published separately as two Parquet shards on [Hugging Face](https://huggingface.co/datasets/abdrihman/somali-news-explorer) with a licence/attribution dataset card; treat it as non-commercial research data. The generated index remains local-only.
+
 ### Evaluation (505 labelled documents only)
 - Title-as-query self-retrieval: Recall@1, Recall@10, MRR for lexical / semantic / hybrid.
 - Category-query precision@10 using Somali category terms.
@@ -202,5 +206,5 @@ The 250 local-publisher rows from the classification project are excluded becaus
 
 st.caption(
     "Somali News Explorer · data: SomaliWeb v1 (CC BY-SA 4.0), XL-Sum (CC BY-NC-SA 4.0), "
-    "VOA (public domain). Local research demo; do not redistribute article text."
+    "VOA (public domain). Local research demo; corpus on Hugging Face; indexes local-only."
 )

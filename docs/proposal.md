@@ -38,6 +38,11 @@ The 250 local-publisher rows from the classification project are excluded
 because they are under verbal fair-use only. This project uses datasets with
 clear licences.
 
+The combined corpus is published on Hugging Face at
+[`abdrihman/somali-news-explorer`](https://huggingface.co/datasets/abdrihman/somali-news-explorer)
+with a licence/attribution dataset card. Treat the full corpus as
+non-commercial research data because the XL-Sum/BBC portion is CC BY-NC-SA 4.0.
+
 ## 4. Methods
 
 1. **Corpus preparation:** clean text, derive display titles for SomaliWeb
@@ -84,6 +89,8 @@ human relevance/query set is suggested as future work.
 ## 7. Expected outcomes
 
 - A working local search engine and topic explorer (port 8503).
+- A public Hugging Face corpus release (two Parquet shards) with licence and
+  attribution documentation.
 - Evaluation table comparing lexical, LSA and hybrid retrieval, plus topic
   alignment metrics.
 - A thesis-ready report: methodology, results, error analysis, limitations.
@@ -97,7 +104,9 @@ human relevance/query set is suggested as future work.
   72.0% agreement, kappa 0.650); no new human relevance judgments.
 - No dates/publishers for SomaliWeb; no dates for XL-Sum.
 - Topic number (15) is a design choice; no human topic interpretation study.
-- Local full text must not be redistributed; licences differ by dataset.
+- The corpus is published on Hugging Face under per-source licences; treat the
+  full corpus as non-commercial research data because XL-Sum is CC BY-NC-SA
+  4.0. The generated index stays local-only.
 
 ## 9. Timeline (suggested)
 
