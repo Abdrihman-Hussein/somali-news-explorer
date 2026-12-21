@@ -27,6 +27,18 @@ DEFAULT_LABELED = SEARCH_ROOT / "data/source/xlsum_voa.csv"
 ALLOWED_LABEL_DATASETS = {"XL-Sum", "VOA"}
 
 
+def clean_value(value: object) -> str:
+    """Return a stripped string, treating null/NaN cell values as empty."""
+    if value is None:
+        return ""
+    try:
+        if pd.isna(value):
+            return ""
+    except (TypeError, ValueError):
+        pass
+    return str(value).strip()
+
+
 def derive_title(text: str, max_words: int = 12) -> str:
     text = re.sub(r"\s+", " ", str(text or "")).strip()
     if not text:
@@ -78,18 +90,19 @@ def main() -> int:
     )
     print("SomaliWeb rows:", len(sw))
     for index, row in sw.iterrows():
-        text = str(row["text"] or "").strip()
+        text = clean_value(row["text"])
+        n_words = row["n_words"]
         rows.append(
             {
-                "doc_id": f"SW-{row['doc_id']}",
+                "doc_id": f"SW-{clean_value(row['doc_id'])}",
                 "title": derive_title(text),
                 "text": text,
-                "source": str(row["source"] or "SomaliWeb"),
+                "source": clean_value(row["source"]) or "SomaliWeb",
                 "dataset": "SomaliWeb-v1",
                 "category": "",
                 "published_date": "",
                 "url": "",
-                "word_count": int(row["n_words"] or len(text.split())),
+                "word_count": int(n_words) if pd.notna(n_words) else len(text.split()),
             }
         )
         if (index + 1) % 10000 == 0:
@@ -110,18 +123,19 @@ def main() -> int:
         f"(ignored {excluded_labeled_rows} rows outside XL-Sum/VOA)"
     )
     for _, row in labeled.iterrows():
-        dataset = str(row.get("dataset", "") or "")
+        dataset = clean_value(row.get("dataset", ""))
+        text = clean_value(row.get("text", ""))
         rows.append(
             {
-                "doc_id": f"L-{row['article_id']}",
-                "title": str(row.get("title", "") or "").strip() or derive_title(row.get("text", "")),
-                "text": str(row.get("text", "") or "").strip(),
-                "source": str(row.get("source", "") or ""),
+                "doc_id": f"L-{clean_value(row['article_id'])}",
+                "title": clean_value(row.get("title", "")) or derive_title(text),
+                "text": text,
+                "source": clean_value(row.get("source", "")),
                 "dataset": dataset,
-                "category": str(row.get("category", "") or ""),
-                "published_date": str(row.get("published_date", "") or ""),
-                "url": str(row.get("url", "") or ""),
-                "word_count": len(str(row.get("text", "") or "").split()),
+                "category": clean_value(row.get("category", "")),
+                "published_date": clean_value(row.get("published_date", "")),
+                "url": clean_value(row.get("url", "")),
+                "word_count": len(text.split()),
             }
         )
 
