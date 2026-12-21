@@ -50,15 +50,6 @@ st.caption(
     "Semantic search and topic discovery over **56,393** Somali news documents "
     "(SomaliWeb v1 + XL-Sum/BBC + VOA)."
 )
-st.warning(
-    "**Local research demo.** The corpus is published separately on Hugging Face "
-    "([abdrihman/somali-news-explorer](https://huggingface.co/datasets/abdrihman/somali-news-explorer)) "
-    "under mixed source licences; treat it as non-commercial research data. "
-    "SomaliWeb v1 is CC BY-SA 4.0; XL-Sum/BBC is CC BY-NC-SA 4.0; VOA-produced "
-    "text is public domain. The 250 restricted local-publisher rows are excluded. "
-    "Generated index files remain local-only; see the dataset card before reuse."
-)
-
 try:
     index = load_index()
 except Exception as exc:
