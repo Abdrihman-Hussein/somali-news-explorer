@@ -159,8 +159,8 @@ See [`reports/evaluation.md`](reports/evaluation.md) and
 ### Install dependencies
 
 ```bash
-git clone <your-repository-url>
-cd somali-news-search
+git clone https://github.com/Abdrihman-Hussein/somali-news-explorer.git
+cd somali-news-explorer
 
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
